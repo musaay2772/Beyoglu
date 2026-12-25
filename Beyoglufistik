@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- BURADAN SİTE BAŞLIĞINI (TARAYICI SEKMESİ) DEĞİŞTİREBİLİRSİNİZ -->
+    <title>Beyoğlu Fıstık | Nizip Fıstık Hali</title>
+    
+    <!-- Tailwind CSS (Tasarım Kütüphanesi) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Yazı Tipleri (Google Fonts: Inter & Playfair Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- İkon Kütüphanesi (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        // MARKA RENK PALETİ AYARLARI
+        // Renkleri değiştirmek isterseniz aşağıdaki hex kodlarını güncelleyebilirsiniz.
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fistik-koyu': '#1F3D27',   // Koyu orman yeşili (Arka planlar ve başlıklar)
+                        'fistik-orman': '#2E5A36',  // Fıstık yeşili (Kartlar ve buton hover)
+                        'altin': '#C89D3C',         // Altın rengi (Vurgular ve ana butonlar)
+                        'krem': '#F5F1E6',          // Krem rengi (Ana sayfa zemini)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-krem text-fistik-koyu antialiased overflow-x-hidden">
+
+    <!-- ==========================================
+         1) ÜST MENÜ (NAVBAR)
+         ========================================== -->
+    <header class="sticky top-0 z-50 bg-fistik-koyu text-krem border-b border-altin/30 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Marka Adı ve Logo Alanı -->
+            <a href="#" class="flex flex-col">
+                <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide">
+                    BEYOĞLU <span class="text-altin">FISTIK</span>
+                </span>
+                <span class="text-[11px] text-krem/70 tracking-widest uppercase">Nizip Fıstık Hali</span>
+            </a>
+
+            <!-- Menü Linkleri (Masaüstü) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#urunler" class="hover:text-altin transition-colors">Ürünlerimiz</a>
+                <a href="#iletisim" class="hover:text-altin transition-colors">İletişim & Adres</a>
+            </nav>
+
+            <!-- Sepet Butonu -->
+            <button onclick="toggleCart()" class="flex items-center gap-2 bg-fistik-orman hover:bg-altin hover:text-fistik-koyu px-4 py-2.5 rounded-xl border border-altin/40 transition-colors text-sm font-semibold">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span class="hidden sm:inline">Sepet</span>
+                <span id="cart-count" class="bg-altin text-fistik-koyu text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2) ANA KARŞILAMA ALANI (HERO SECTION)
+         ========================================== -->
+    <section class="bg-fistik-koyu text-krem py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            
+            <!-- Sol Taraf: Yazı ve Butonlar -->
+            <div class="space-y-6 text-center lg:text-left">
+                <span class="inline-block bg-fistik-orman border border-altin/40 text-altin text-xs font-bold px-4 py-1.5 rounded-full tracking-wider uppercase">
+                    Nizip Fıstık Hali • Gaziantep
+                </span>
+                
+                <!-- BURADAN ANA BAŞLIĞI DEĞİŞTİREBİLİRSİNİZ -->
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">
+                    Halden Doğrudan <span class="text-altin">Taze Hasat</span> Antep Fıstığı
+                </h1>
+                
+                <!-- BURADAN AÇIKLAMA YAZISINI DEĞİŞTİREBİLİRSİNİZ -->
+                <p class="text-krem/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Beyoğlu Fıstık güvencesiyle toptan ve perakende en kaliteli boz iç, kavrulmuş ana çıtlak ve toz Antep fıstığı çeşitleri doğrudan üreticiden sofranıza.
+                </p>
+
+                <!-- Telefon ve WhatsApp Butonları -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+                    <!-- BURADAN TELEFON NUMARASINI DEĞİŞTİRİN -->
+                    <a href="tel:05349347005" class="inline-flex items-center justify-center gap-2 bg-altin hover:bg-yellow-500 text-fistik-koyu font-bold px-7 py-3.5 rounded-xl transition-colors">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Hemen Ara: 0534 934 70 05</span>
+                    </a>
+                    <a href="https://wa.me/905349347005?text=Merhaba%20Beyo%C4%9Flu%20F%C4%B1st%C4%B1k,%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-fistik-orman hover:bg-green-700 border border-altin/40 text-krem font-bold px-7 py-3.5 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
+                        <span>WhatsApp Sipariş</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sağ Taraf: HERO GÖRSEL YER TUTUCU KUTUSU -->
+            <!-- =========================================================================
+                 BURAYA KENDİ FOTOĞRAFINIZI EKLEYİN (HERO GÖRSELİ)
+                 Nasıl yapılır?
+                 Aşağıdaki kesikli çizgili <div> kutusunu silip yerine şu satırı yapıştırın:
+                 <img src="resimler/ana-gorsel.jpg" alt="Beyoğlu Fıstık" class="w-full h-80 sm:h-96 object-cover rounded-3xl border-2 border-altin/50 shadow-xl">
+                 ========================================================================= -->
+            <div class="w-full h-72 sm:h-96 rounded-3xl border-2 border-dashed border-altin/60 bg-fistik-orman/50 flex flex-col items-center justify-center text-center p-6">
+                <i class="fa-regular fa-image text-5xl text-altin mb-4"></i>
+                <p class="font-bold text-lg text-krem">Ana Vitrin Fotoğrafı</p>
+                <p class="text-sm text-krem/70 mt-1 max-w-xs">
+                    Buraya dükkanınızın veya taze fıstık çuvallarının fotoğrafını ekleyebilirsiniz.
+                </p>
+                <span class="mt-4 text-xs bg-fistik-koyu/70 text-altin px-3 py-1 rounded-full border border-altin/30">
+                    Önerilen Boyut: 1200 x 800 px (Yatay)
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3) ÜRÜNLERİMİZ BÖLÜMÜ (4 ÜRÜN KARTI)
+         ========================================== -->
+    <section id="urunler" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-altin font-bold tracking-widest uppercase text-xs">Kaliteli Mahsul</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-fistik-koyu mt-2">Ürünlerimiz</h2>
+            <p class="text-fistik-koyu/70 mt-3 text-sm sm:text-base">
+                İstediğiniz ürünleri sepete ekleyip tek tıkla WhatsApp üzerinden güncel fiyat ve sipariş bilgisi alabilirsiniz.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- ======================= ÜRÜN 1 ======================= -->
+            <div class="bg-white rounded-2xl border border-fistik-koyu/10 shadow-sm hover:shadow-lg transition-shadow overflow-hidden flex flex-col">
+                <!-- BURAYA KENDİ FOTOĞRAFINIZI EKLEYİN (ÜRÜN 1)
+                     Kendi fotoğrafınızı eklemek için aşağıdaki <div> yerine şunu yazın:
+                     <img src="resimler/ana-citlak.jpg" alt="Kavrulmuş Ana Çıtlak Fıstık" class="w-full h-48 object-cover"> -->
+                <div class="h-48 bg-krem border-b-2 border-dashed border-fistik-orman/30 flex flex-col items-center justify-center text-center p-4">
+                    <i class="fa-solid fa-camera text-3xl text-fistik-orman/60 mb-2"></i>
+                    <span class="text-xs font-semibold text-fistik-koyu/70">Fotoğraf Alanı</span>
+                    <span class="text-[11px] text-fistik-koyu/50 mt-0.5">800 x 600 px</span>
+                </div>
+                
+                <div class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-lg font-bold text-fistik-koyu">Kavrulmuş Ana Çıtlak Fıstık</h3>
+                    <p class="text-xs text-fistik-koyu/70 mt-2 flex-grow leading-relaxed">
+                        Çıtır çıtır, tam kararında kavrulmuş ve tuzlanmış iri taneli taze kuruyemişlik fıstık.
+                    </p>
+                    
+                    <!-- BURADAN FİYAT DEĞİŞTİRİN -->
+                    <div class="mt-4 pt-3 border-t border-fistik-koyu/10 flex items-center justify-between">
+                        <span class="text-xs text-fistik-koyu/60 font-medium">1 Kg Fiyatı</span>
+                        <span class="font-bold text-fistik-orman text-base">Fiyat Sorunuz</span>
+                    </div>
+
+                    <button onclick="addToCart('Kavrulmuş Ana Çıtlak Fıstık')" class="mt-3 w-full bg-fistik-koyu hover:bg-fistik-orman text-krem font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus text-altin"></i>
+                        <span>Sepete Ekle</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================= ÜRÜN 2 ======================= -->
+            <div class="bg-white rounded-2xl border border-fistik-koyu/10 shadow-sm hover:shadow-lg transition-shadow overflow-hidden flex flex-col">
+                <!-- BURAYA KENDİ FOTOĞRAFINIZI EKLEYİN (ÜRÜN 2)
+                     Kendi fotoğrafınızı eklemek için aşağıdaki <div> yerine şunu yazın:
+                     <img src="resimler/boz-ic.jpg" alt="Boz İç Baklavalık Fıstık" class="w-full h-48 object-cover"> -->
+                <div class="h-48 bg-krem border-b-2 border-dashed border-fistik-orman/30 flex flex-col items-center justify-center text-center p-4">
+                    <i class="fa-solid fa-camera text-3xl text-fistik-orman/60 mb-2"></i>
+                    <span class="text-xs font-semibold text-fistik-koyu/70">Fotoğraf Alanı</span>
+                    <span class="text-[11px] text-fistik-koyu/50 mt-0.5">800 x 600 px</span>
+                </div>
+                
+                <div class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-lg font-bold text-fistik-koyu">Boz İç Baklavalık Fıstık</h3>
+                    <p class="text-xs text-fistik-koyu/70 mt-2 flex-grow leading-relaxed">
+                        Erken hasat, canlı yeşil rengi ve yüksek aromasıyla tatlı ve baklava ustalarının tercihi.
+                    </p>
+                    
+                    <!-- BURADAN FİYAT DEĞİŞTİRİN -->
+                    <div class="mt-4 pt-3 border-t border-fistik-koyu/10 flex items-center justify-between">
+                        <span class="text-xs text-fistik-koyu/60 font-medium">1 Kg Fiyatı</span>
+                        <span class="font-bold text-fistik-orman text-base">Fiyat Sorunuz</span>
+                    </div>
+
+                    <button onclick="addToCart('Boz İç Baklavalık Fıstık')" class="mt-3 w-full bg-fistik-koyu hover:bg-fistik-orman text-krem font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus text-altin"></i>
+                        <span>Sepete Ekle</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================= ÜRÜN 3 ======================= -->
+            <div class="bg-white rounded-2xl border border-fistik-koyu/10 shadow-sm hover:shadow-lg transition-shadow overflow-hidden flex flex-col">
+                <!-- BURAYA KENDİ FOTOĞRAFINIZI EKLEYİN (ÜRÜN 3)
+                     Kendi fotoğrafınızı eklemek için aşağıdaki <div> yerine şunu yazın:
+                     <img src="resimler/kirmizi-kavlak.jpg" alt="Kırmızı Kabuklu Kavlak Fıstık" class="w-full h-48 object-cover"> -->
+                <div class="h-48 bg-krem border-b-2 border-dashed border-fistik-orman/30 flex flex-col items-center justify-center text-center p-4">
+                    <i class="fa-solid fa-camera text-3xl text-fistik-orman/60 mb-2"></i>
+                    <span class="text-xs font-semibold text-fistik-koyu/70">Fotoğraf Alanı</span>
+                    <span class="text-[11px] text-fistik-koyu/50 mt-0.5">800 x 600 px</span>
+                </div>
+                
+                <div class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-lg font-bold text-fistik-koyu">Kırmızı Kabuklu Kavlak Fıstık</h3>
+                    <p class="text-xs text-fistik-koyu/70 mt-2 flex-grow leading-relaxed">
+                        Tam olgunlaşmış, içi dolgun ve doğal kavlak yapısıyla kavurmalık ve çuvallık mahsul.
+                    </p>
+                    
+                    <!-- BURADAN FİYAT DEĞİŞTİRİN -->
+                    <div class="mt-4 pt-3 border-t border-fistik-koyu/10 flex items-center justify-between">
+                        <span class="text-xs text-fistik-koyu/60 font-medium">1 Kg Fiyatı</span>
+                        <span class="font-bold text-fistik-orman text-base">Fiyat Sorunuz</span>
+                    </div>
+
+                    <button onclick="addToCart('Kırmızı Kabuklu Kavlak Fıstık')" class="mt-3 w-full bg-fistik-koyu hover:bg-fistik-orman text-krem font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus text-altin"></i>
+                        <span>Sepete Ekle</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================= ÜRÜN 4 ======================= -->
+            <div class="bg-white rounded-2xl border border-fistik-koyu/10 shadow-sm hover:shadow-lg transition-shadow overflow-hidden flex flex-col">
+                <!-- BURAYA KENDİ FOTOĞRAFINIZI EKLEYİN (ÜRÜN 4)
+                     Kendi fotoğrafınızı eklemek için aşağıdaki <div> yerine şunu yazın:
+                     <img src="resimler/toz-fistik.jpg" alt="Toz Antep Fıstığı" class="w-full h-48 object-cover"> -->
+                <div class="h-48 bg-krem border-b-2 border-dashed border-fistik-orman/30 flex flex-col items-center justify-center text-center p-4">
+                    <i class="fa-solid fa-camera text-3xl text-fistik-orman/60 mb-2"></i>
+                    <span class="text-xs font-semibold text-fistik-koyu/70">Fotoğraf Alanı</span>
+                    <span class="text-[11px] text-fistik-koyu/50 mt-0.5">800 x 600 px</span>
+                </div>
+                
+                <div class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-serif text-lg font-bold text-fistik-koyu">Toz Antep Fıstığı</h3>
+                    <p class="text-xs text-fistik-koyu/70 mt-2 flex-grow leading-relaxed">
+                        Katkısız, %100 saf boz içten çekilmiş; pasta, sütlü tatlı ve süslemeler için ideal toz fıstık.
+                    </p>
+                    
+                    <!-- BURADAN FİYAT DEĞİŞTİRİN -->
+                    <div class="mt-4 pt-3 border-t border-fistik-koyu/10 flex items-center justify-between">
+                        <span class="text-xs text-fistik-koyu/60 font-medium">1 Kg Fiyatı</span>
+                        <span class="font-bold text-fistik-orman text-base">Fiyat Sorunuz</span>
+                    </div>
+
+                    <button onclick="addToCart('Toz Antep Fıstığı')" class="mt-3 w-full bg-fistik-koyu hover:bg-fistik-orman text-krem font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus text-altin"></i>
+                        <span>Sepete Ekle</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4) İLETİŞİM VE ADRES BÖLÜMÜ
+         ========================================== -->
+    <section id="iletisim" class="py-16 bg-fistik-koyu text-krem">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="text-altin font-bold tracking-widest uppercase text-xs">İletişim</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold">Sipariş ve Bilgi İçin Bize Ulaşın</h2>
+            
+            <!-- BURADAN ADRES VE TELEFON BİLGİLERİNİ GÜNCELLEYEBİLİRSİNİZ -->
+            <p class="text-krem/80 text-base">
+                <i class="fa-solid fa-location-dot text-altin mr-2"></i>
+                Nizip Fıstık Hali, Gaziantep
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+                <a href="tel:05349347005" class="inline-flex items-center justify-center gap-2 bg-altin hover:bg-yellow-500 text-fistik-koyu font-bold px-8 py-3.5 rounded-xl transition-colors">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>0534 934 70 05</span>
+                </a>
+                <a href="https://wa.me/905349347005?text=Merhaba%20Beyo%C4%9Flu%20F%C4%B1st%C4%B1k,%20fiyat%20listesi%20alabilir%20miyim?" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-8 py-3.5 rounded-xl transition-colors">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>WhatsApp'tan Yazın</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="bg-fistik-koyu border-t border-altin/20 text-krem/60 py-6 text-center text-xs">
+        <p>&copy; 2026 Beyoğlu Fıstık • Nizip Fıstık Hali • Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- ==========================================
+         5) SEPET PENCERESİ (WHATSAPP SİPARİŞ)
+         ========================================== -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-krem shadow-2xl flex flex-col">
+            <div class="p-5 bg-fistik-koyu text-krem flex justify-between items-center">
+                <h3 class="font-serif text-lg font-bold">Sipariş Sepetiniz</h3>
+                <button onclick="toggleCart()" class="p-2 hover:text-altin">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-grow p-5 overflow-y-auto space-y-3"></div>
+            
+            <div class="p-5 bg-white border-t border-fistik-koyu/10">
+                <button onclick="sendCartToWhatsApp()" class="w-full bg-green-600 hover:bg-g
